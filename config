@@ -1,5 +1,5 @@
 set $mod Mod4
-set $term alacritty
+set $term [ your terminal ]
 set $im_env env XMODIFIERS=@im=fcitx GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx SDL_IM_MODULE=fcitx
 
 font pango:monospace 11	
@@ -9,6 +9,7 @@ set $wallpaper_warm #c9a5ff
 
 output eDP-1 mode 1920x1080@60Hz position 0 0 scale 1
 output HDMI-A-1 mode 1920x1080@144Hz position 1920 0 scale 1
+#if you have a monitor.
 
 input type:touchpad {
 	tap enabled
@@ -31,19 +32,8 @@ focus_follows_mouse no
 gaps inner 6
 gaps outer 3
 
-# Noctalia already provides the launcher / panel / control center.
-# Keep these disabled to avoid duplicate UI with Rofi and Waybar.
-# bindsym $mod+a exec rofi -show drun
-# exec waybar
-
-# Fcitx5 input method service
-exec_always sh -c 'dbus-update-activation-environment --systemd XMODIFIERS=@im=fcitx QT_IM_MODULE=fcitx GTK_IM_MODULE=fcitx SDL_IM_MODULE=fcitx; exec env XMODIFIERS=@im=fcitx QT_IM_MODULE=fcitx GTK_IM_MODULE=fcitx SDL_IM_MODULE=fcitx fcitx5 -d --replace'
-
-
 bindsym $mod+w exec $im_env $term
-bindsym $mod+e exec $im_env /usr/bin/flatpak run org.kde.dolphin
-bindsym $mod+Shift+b exec $im_env flatpak run one.ablaze.floorp
-bindsym $mod+Shift+v exec flatpak run com.visualstudio.code --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime
+bindsym $mod+e exec $im_env /usr/bin/flatpak run [ your location ]
 bindsym $mod+space exec noctalia msg panel-toggle launcher
 bindsym $mod+s exec noctalia msg panel-toggle control-center
 bindsym $mod+comma exec noctalia msg settings-toggle
@@ -117,12 +107,7 @@ exec_always sh -c 'pgrep -x wireplumber >/dev/null || wireplumber'
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 exec $im_env noctalia
-bindsym Shift+a exec python3 /home/manh/.config/scripts/infinity-canvas.py toggle
-bindsym Shift+z exec python3 /home/manh/.config/scripts/infinity-canvas.py zoom-toggle
-bindsym Shift+Left exec python3 /home/manh/.config/scripts/infinity-canvas.py pan-left
-bindsym Shift+Down exec python3 /home/manh/.config/scripts/infinity-canvas.py pan-down
-bindsym Shift+Up exec python3 /home/manh/.config/scripts/infinity-canvas.py pan-up
-bindsym Shift+Right exec python3 /home/manh/.config/scripts/infinity-canvas.py pan-right
+
 
 
 
