@@ -1,0 +1,128 @@
+set $mod Mod4
+set $term alacritty
+set $im_env env XMODIFIERS=@im=fcitx GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx SDL_IM_MODULE=fcitx
+
+font pango:monospace 11	
+
+set $wallpaper_accent #dfe4ea
+set $wallpaper_warm #c9a5ff
+
+output eDP-1 mode 1920x1080@60Hz position 0 0 scale 1
+output HDMI-A-1 mode 1920x1080@144Hz position 1920 0 scale 1
+
+input type:touchpad {
+	tap enabled
+	natural_scroll enabled
+	dwt enabled
+}
+
+default_border pixel 2
+default_floating_border pixel 2
+client.focused #ffffff $wallpaper_accent #10171d $wallpaper_warm #ffffff
+client.focused_inactive #777777 #222222 #EEEEEE #333333 #222222
+client.unfocused #555555 #222222 #EEEEEE #333333 #222222
+client.urgent #FF5555 #222222 #FFFFFF #FF5555 #FF5555
+
+# Press Ctrl+A to toggle a window between tiled and floating. Then hold Super
+# and drag with left mouse to move or right mouse to resize it.
+floating_modifier $mod normal
+mouse_warping none
+focus_follows_mouse no
+gaps inner 6
+gaps outer 3
+
+# Noctalia already provides the launcher / panel / control center.
+# Keep these disabled to avoid duplicate UI with Rofi and Waybar.
+# bindsym $mod+a exec rofi -show drun
+# exec waybar
+
+# Fcitx5 input method service
+exec_always sh -c 'dbus-update-activation-environment --systemd XMODIFIERS=@im=fcitx QT_IM_MODULE=fcitx GTK_IM_MODULE=fcitx SDL_IM_MODULE=fcitx; exec env XMODIFIERS=@im=fcitx QT_IM_MODULE=fcitx GTK_IM_MODULE=fcitx SDL_IM_MODULE=fcitx fcitx5 -d --replace'
+
+
+bindsym $mod+w exec $im_env $term
+bindsym $mod+e exec $im_env /usr/bin/flatpak run org.kde.dolphin
+bindsym $mod+Shift+b exec $im_env flatpak run one.ablaze.floorp
+bindsym $mod+Shift+v exec flatpak run com.visualstudio.code --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime
+bindsym $mod+space exec noctalia msg panel-toggle launcher
+bindsym $mod+s exec noctalia msg panel-toggle control-center
+bindsym $mod+comma exec noctalia msg settings-toggle
+bindsym $mod+c exec cliphist list | $im_env fuzzel --dmenu | cliphist decode | wl-copy
+bindsym $mod+Shift+s exec grim -g "$(slurp)" - | swappy -f -
+bindsym $mod+Print exec sh -c 'mkdir -p "$HOME/Pictures/Screenshots" && grim "$HOME/Pictures/Screenshots/$(date +%F_%H-%M-%S).png"'
+
+bindsym $mod+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaymsg exit
+
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+bindsym Ctrl+a floating toggle
+
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+Tab workspace back_and_forth
+
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# Gentoo/OpenRC does not start the PipeWire user session for standalone Sway.
+exec_always sh -c 'pgrep -x pipewire >/dev/null || pipewire'
+exec_always sh -c 'pgrep -f "^/usr/bin/pipewire -c pipewire-pulse.conf$" >/dev/null || pipewire -c pipewire-pulse.conf'
+exec_always sh -c 'pgrep -x wireplumber >/dev/null || wireplumber'
+
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+exec $im_env noctalia
+bindsym Shift+a exec python3 /home/manh/.config/scripts/infinity-canvas.py toggle
+bindsym Shift+z exec python3 /home/manh/.config/scripts/infinity-canvas.py zoom-toggle
+bindsym Shift+Left exec python3 /home/manh/.config/scripts/infinity-canvas.py pan-left
+bindsym Shift+Down exec python3 /home/manh/.config/scripts/infinity-canvas.py pan-down
+bindsym Shift+Up exec python3 /home/manh/.config/scripts/infinity-canvas.py pan-up
+bindsym Shift+Right exec python3 /home/manh/.config/scripts/infinity-canvas.py pan-right
+
+
+
